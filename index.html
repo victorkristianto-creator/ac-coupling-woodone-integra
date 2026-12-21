@@ -70,8 +70,16 @@ input[type=range]::-moz-range-thumb{width:34px;height:34px;border-radius:50%;bac
 .viewer.ready canvas{opacity:1}
 .viewer img.fallback{position:absolute;inset:0;margin:auto;max-width:80%;max-height:86%;object-fit:contain;transition:opacity .4s}
 .viewer.ready img.fallback{opacity:0}
+.viewer img.fallback,.viewer .vhint{pointer-events:none}
 .viewer .vhint{position:absolute;left:50%;bottom:22px;transform:translateX(-50%);font-size:20px;color:var(--ink-3);background:rgba(255,255,255,.7);backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px);padding:8px 18px;border-radius:999px;opacity:0;transition:opacity .4s}
 .viewer.ready .vhint{opacity:1}
+.vfs{position:absolute;top:18px;right:18px;z-index:3;width:56px;height:56px;border:0;border-radius:16px;background:rgba(255,255,255,.85);backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px);box-shadow:0 2px 10px rgba(16,70,116,.15);display:grid;place-items:center;cursor:pointer;color:#104674}
+.vfs:hover{background:#fff}.vfs:focus-visible{outline:3px solid #F59A1B;outline-offset:2px}
+.vfs svg{width:28px;height:28px}.vfs .off{display:none}
+.viewer:fullscreen,.viewer.vmax{background:#EEF4FA;border-radius:0}
+.viewer.vmax{position:fixed!important;inset:0!important;z-index:1000;display:block!important}
+.viewer:fullscreen .vfs .on,.viewer.vmax .vfs .on{display:none}.viewer:fullscreen .vfs .off,.viewer.vmax .vfs .off{display:block}
+.viewer:fullscreen .vhint,.viewer.vmax .vhint{font-size:18px}
 
 /* slide 1 */
 #s1 .row{align-items:center}
@@ -373,7 +381,8 @@ table.cmp tr:first-child td.hl{border-radius:20px 20px 0 0}
       <svg id="lay-svg" viewBox="0 0 1140 640" width="100%" height="100%" style="display:none"></svg>
       <div class="viewer" id="lay-3d" data-model="layout" style="position:absolute;inset:0;display:block">
         <img class="fallback" src="aset/aelio.png" alt="">
-        <span class="vhint">Seret untuk memutar · gulir untuk memperbesar</span>
+        <span class="vhint">Seret atau Q / E memutar · gulir memperbesar</span>
+        <button class="vfs" type="button" aria-label="Layar penuh" title="Layar penuh"><svg class="on" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 9V4h5M20 9V4h-5M4 15v5h5M20 15v5h-5"/></svg><svg class="off" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 4v5H4M15 4v5h5M9 20v-5H4M15 20v-5h5"/></svg></button>
       </div>
     </div>
     <div class="card col" style="width:600px;flex:none;padding:36px 40px;gap:6px">
@@ -509,6 +518,7 @@ addEventListener('hashchange',()=>{ const n=(parseInt(location.hash.slice(1))||1
 document.getElementById('prev').onclick=()=>go(idx-1);
 document.getElementById('next').onclick=()=>go(idx+1);
 addEventListener('keydown',e=>{
+  if (document.querySelector('.viewer.vmax')) return;
   if (e.target.matches('input')) { if(['ArrowLeft','ArrowRight'].includes(e.key)) return; }
   if (['ArrowRight','PageDown',' '].includes(e.key)){ e.preventDefault(); go(idx+1); }
   else if (['ArrowLeft','PageUp'].includes(e.key)){ e.preventDefault(); go(idx-1); }
@@ -1111,6 +1121,16 @@ class Viewer{
     const shadow=new THREE.Mesh(new THREE.CircleGeometry(1,48),new THREE.MeshBasicMaterial({color:0x000000,transparent:true,opacity:.08}));
     shadow.rotation.x=-Math.PI/2; this.shadow=shadow; this.scene.add(shadow);
     this.resize(); addEventListener('stagefit',()=>this.resize());
+    const fs=host.querySelector('.vfs');
+    if(fs){ fs.addEventListener('pointerdown',e=>e.stopPropagation());
+      fs.addEventListener('click',e=>{ e.stopPropagation();
+        if(host.classList.contains('vmax')) return this.maxi(false);
+        if(document.fullscreenElement===host) return document.exitFullscreen();
+        let done=false; const fb=()=>{ if(!done){ done=true; if(document.fullscreenElement!==host) this.maxi(true); } };
+        try{ const pr=host.requestFullscreen?.(); if(pr) pr.then(()=>{done=true;},fb); else fb(); }catch(_){ fb(); }
+        setTimeout(fb,500); }); }
+    document.addEventListener('fullscreenchange',()=>{ const on=document.fullscreenElement===host;
+      if(this.home){ this.ctl.maxDistance=this.home.max*(on?1.4:1); } requestAnimationFrame(()=>this.resize()); });
     this.dirty=true; this.loop();
   }
   resize(){ const w=this.host.clientWidth, h=this.host.clientHeight; const S=parseFloat(getComputedStyle(document.getElementById('stage')).transform.split(',')[0].replace('matrix(',''))||1;
@@ -1131,6 +1151,13 @@ class Viewer{
     if(k==='aelio') this.rigAelio(m);
     this.host.classList.add('ready'); this.dirty=true;
   }
+  maxi(on){ const h=this.host;
+    if(on){ this.ph=document.createComment('viewer'); h.replaceWith(this.ph); document.body.append(h); h.classList.add('vmax'); }
+    else if(this.ph){ h.classList.remove('vmax'); this.ph.replaceWith(h); this.ph=null; }
+    if(this.home) this.ctl.maxDistance=this.home.max*(on?1.4:1); requestAnimationFrame(()=>this.resize()); }
+  spin(deg){ if(!this.model) return; const t=this.ctl.target, from=(this.goal?this.goal.pos:this.cam.position).clone();
+    const off=from.sub(t).applyAxisAngle(new THREE.Vector3(0,1,0),deg*Math.PI/180);
+    this.goal={tgt:t.clone(),pos:t.clone().add(off)}; this.dirty=true; }
   grp(name){ let f=null; this.model.traverse(o=>{ if(!f && !o.isMesh && (o.name===name || o.name.startsWith(name+'_')) && o.children.length>1) f=o; }); return f; }
   rigAelio(m){
     const d=this.grp('door'); if(!d) return;
@@ -1169,7 +1196,12 @@ class Viewer{
     const t=performance.now(), dt=Math.min(0.05,((t-(this.lt||t))/1000)); this.lt=t; this.tick(dt);
     this.ctl.update(); if(this.dirty){ this.r.render(this.scene,this.cam); this.dirty=false; } }
 }
-document.querySelectorAll('.viewer').forEach(h=>{ const v=new Viewer(h); v.show(h.dataset.model); h.addEventListener('modelchange',e=>v.show(e.detail)); h.addEventListener('focus',e=>v.focus(e.detail)); });
+const VIEWERS=[];
+addEventListener('keydown',e=>{ if(e.key==='Escape'){ const v=VIEWERS.find(v=>v.host.classList.contains('vmax')); if(v) v.maxi(false); return; }
+  if(e.target.matches('input,textarea')||e.ctrlKey||e.metaKey||e.altKey) return; const k=e.key.toLowerCase(); if(k!=='q'&&k!=='e') return;
+  const fsEl=document.fullscreenElement||document.querySelector('.viewer.vmax'), sl=document.querySelectorAll('.slide')[window.currentSlide?.()];
+  const v=VIEWERS.find(v=>fsEl?v.host===fsEl:(v.slide===sl&&v.host.offsetParent)); if(v){ e.preventDefault(); v.spin(k==='q'?-20:20); } });
+document.querySelectorAll('.viewer').forEach(h=>{ const v=new Viewer(h); VIEWERS.push(v); v.show(h.dataset.model); h.addEventListener('modelchange',e=>v.show(e.detail)); h.addEventListener('focus',e=>v.focus(e.detail)); });
 addEventListener('slidechange',()=>document.querySelectorAll('.viewer').forEach(h=>h.dispatchEvent(new Event('poke'))));
 </script>
 </body>
