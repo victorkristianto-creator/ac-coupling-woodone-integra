@@ -366,14 +366,14 @@ table.cmp tr:first-child td.hl{border-radius:20px 20px 0 0}
 <section class="slide" id="s9b" data-title="Layout">
   <header style="display:flex;align-items:flex-end;justify-content:space-between;gap:40px">
     <div><p class="eyebrow">Layout per MDP</p><h2>Ruang pasang sekitar 6,5 × 3,1 m</h2></div>
-    <div class="seg" id="seg-lay" data-noswipe><span class="thumb"></span><button class="on" data-v="top">Tampak atas</button><button data-v="front">Tampak depan</button><button data-v="3d">3D</button></div>
+    <div class="seg" id="seg-lay" data-noswipe><span class="thumb"></span><button class="on" data-v="3d">3D</button><button data-v="top">Tampak atas</button><button data-v="front">Tampak depan</button></div>
   </header>
   <div class="row" style="gap:36px">
     <div class="card" style="flex:1;padding:20px 28px;position:relative" data-noswipe>
-      <svg id="lay-svg" viewBox="0 0 1140 640" width="100%" height="100%"></svg>
-      <div class="viewer" id="lay-3d" data-model="layout" style="position:absolute;inset:0;display:none">
+      <svg id="lay-svg" viewBox="0 0 1140 640" width="100%" height="100%" style="display:none"></svg>
+      <div class="viewer" id="lay-3d" data-model="layout" style="position:absolute;inset:0;display:block">
         <img class="fallback" src="aset/aelio.png" alt="">
-        <span class="vhint">Seret untuk memutar · area oranye = ruang bebas</span>
+        <span class="vhint">Seret untuk memutar · gulir untuk memperbesar</span>
       </div>
     </div>
     <div class="card col" style="width:600px;flex:none;padding:36px 40px;gap:6px">
@@ -954,19 +954,19 @@ function drawLayTop(){
     zone(s,X(x-100),Y(LAY.B-100),(LAY.CW+200)*k,(LAY.CD+200)*k,'pad',true).setAttribute('fill','none'); });
   // kabinet
   [[LAY.x1,'AELIO #1'],[LAY.x2,'AELIO #2']].forEach(([x,t])=>{
-    el('rect',{x:X(x),y:Y(LAY.B),width:LAY.BW*k,height:LAY.CD*k,rx:4,fill:'#fff',stroke:'#23A874','stroke-width':3},s);
-    el('rect',{x:X(x+LAY.BW),y:Y(yF-910),width:(LAY.CW-LAY.BW)*k,height:800*k,rx:3,fill:'#E9F6EF',stroke:'#23A874','stroke-width':2},s);
+    el('rect',{x:X(x),y:Y(LAY.B),width:LAY.BW*k,height:LAY.CD*k,rx:6,fill:'#E4F6EE',stroke:'#1A9363','stroke-width':3},s);
+    el('rect',{x:X(x+LAY.BW),y:Y(yF-910),width:(LAY.CW-LAY.BW)*k,height:800*k,rx:4,fill:'#C8EEDB',stroke:'#1A9363','stroke-width':2},s);
     el('text',{x:X(x+LAY.BW/2),y:Y(LAY.B+LAY.CD/2)+2,'text-anchor':'middle',class:'lbl'},s,t);
     el('text',{x:X(x+LAY.BW/2),y:Y(LAY.B+LAY.CD/2)+28,'text-anchor':'middle',class:'sub','font-size':17},s,'1.345 × 1.350');
-    el('text',{x:X(x+LAY.BW+147),y:Y(yF-510),'text-anchor':'middle',class:'sub','font-size':15,transform:`rotate(-90 ${X(x+LAY.BW+147)} ${Y(yF-510)})`},s,'inverter');
+    el('text',{x:X(x+LAY.BW+147),y:Y(yF-510),'text-anchor':'middle',class:'sub','font-size':15,'font-weight':700,transform:`rotate(-90 ${X(x+LAY.BW+147)} ${Y(yF-510)})`},s,'inverter');
   });
-  el('rect',{x:X(LAY.xp),y:Y(yF-LAY.PD),width:LAY.PW*k,height:LAY.PD*k,rx:4,fill:'#fff',stroke:'#104674','stroke-width':3},s);
+  el('rect',{x:X(LAY.xp),y:Y(yF-LAY.PD),width:LAY.PW*k,height:LAY.PD*k,rx:6,fill:'#E8F1F8',stroke:'#104674','stroke-width':3},s);
   el('text',{x:X(LAY.xp+LAY.PW/2),y:Y(yF-LAY.PD/2)-4,'text-anchor':'middle',class:'lbl','font-size':21},s,'Panel AC');
   el('text',{x:X(LAY.xp+LAY.PW/2),y:Y(yF-LAY.PD/2)+20,'text-anchor':'middle',class:'lbl','font-size':21},s,'combiner');
-  el('rect',{x:X(LAY.xp+LAY.PW+60),y:Y(yF-177),width:283*k,height:177*k,fill:'#fff',stroke:'#6F879C','stroke-width':2},s);
-  el('text',{x:X(LAY.xp+LAY.PW+200),y:Y(yF-177)-8,'text-anchor':'middle',class:'sub','font-size':15},s,'EMS');
+  el('rect',{x:X(LAY.xp+LAY.PW+60),y:Y(yF-177),width:283*k,height:177*k,rx:3,fill:'#EEF2FF',stroke:'#4F63AC','stroke-width':2},s);
+  el('text',{x:X(LAY.xp+LAY.PW+200),y:Y(yF-177)-8,'text-anchor':'middle',class:'sub','font-size':15,'font-weight':700},s,'EMS');
   // label zona
-  el('text',{x:X(LAY.W/2),y:Y(yF+LAY.F/2)+8,'text-anchor':'middle',class:'lbl',fill:'#A45300','font-size':22},s,'Ruang depan ≥ 1.200 untuk pintu dan perawatan');
+  el('text',{x:X(LAY.W/2),y:Y(yF+LAY.F/2)+8,'text-anchor':'middle',class:'lbl',style:'fill:#A45300','font-size':22},s,'Ruang depan ≥ 1.200 untuk pintu dan perawatan');
   el('text',{x:X(LAY.W/2),y:Y(LAY.B/2)+6,'text-anchor':'middle',class:'sub','font-size':17},s,'Belakang 500, usulan (manual tidak memberi angka)');
   // dimensi
   const yd=-34; let acc=0; [[LAY.L,'400'],[LAY.CW,'1.345'],[LAY.G,'1.000'],[LAY.CW,'1.345'],[LAY.G,'1.000'],[LAY.PW,'1.000'],[LAY.R,'400']].forEach(([w,t])=>{ dimH(s,acc,acc+w,yd,t,k,ox,oy); acc+=w; });
@@ -977,18 +977,23 @@ function drawLayTop(){
 function drawLayFront(){
   const s=document.getElementById('lay-svg'); s.innerHTML=''; const k=0.138, ox=120, oy=30, Ht=LAY.PAD+LAY.H+LAY.TOP, g=oy+Ht*k+20;
   const X=v=>ox+v*k, Y=v=>g-v*k;
-  el('line',{x1:ox-40,y1:g,x2:X(LAY.W)+40,y2:g,stroke:'#0B2135','stroke-width':2},s);
+  el('line',{x1:ox-40,y1:g,x2:X(LAY.W)+40,y2:g,stroke:'#0B2135','stroke-width':2.5},s);
   [LAY.x1,LAY.x2].forEach((x,i)=>{
-    el('rect',{x:X(x-100),y:Y(LAY.PAD),width:(LAY.CW+200)*k,height:LAY.PAD*k,fill:'#C9D6E2',stroke:'#F59A1B','stroke-width':1.5,'stroke-dasharray':'7 6',class:'lz','data-z':'pad'},s);
-    el('rect',{x:X(x),y:Y(LAY.PAD+LAY.TOP+LAY.H),width:LAY.CW*k,height:LAY.TOP*k,fill:'rgba(245,154,27,.13)',stroke:'#F59A1B','stroke-dasharray':'7 6','stroke-width':1.5,class:'lz','data-z':'top'},s);
-    el('rect',{x:X(x),y:Y(LAY.PAD+LAY.H),width:LAY.BW*k,height:LAY.H*k,rx:3,fill:'#fff',stroke:'#23A874','stroke-width':3},s);
-    el('rect',{x:X(x+LAY.BW),y:Y(LAY.PAD+2180),width:(LAY.CW-LAY.BW)*k,height:2080*k,fill:'#E9F6EF',stroke:'#23A874','stroke-width':2},s);
+    el('rect',{x:X(x-100),y:Y(LAY.PAD),width:(LAY.CW+200)*k,height:LAY.PAD*k,fill:'#C9D6E2',stroke:'#E59400','stroke-width':1.5,'stroke-dasharray':'7 6',class:'lz','data-z':'pad'},s);
+    el('rect',{x:X(x),y:Y(LAY.PAD+LAY.TOP+LAY.H),width:LAY.CW*k,height:LAY.TOP*k,fill:'rgba(245,154,27,.14)',stroke:'#E59400','stroke-dasharray':'7 6','stroke-width':1.5,class:'lz','data-z':'top'},s);
+    el('rect',{x:X(x),y:Y(LAY.PAD+LAY.H),width:LAY.BW*k,height:LAY.H*k,rx:4,fill:'#E4F6EE',stroke:'#1A9363','stroke-width':3},s);
+    el('rect',{x:X(x+LAY.BW),y:Y(LAY.PAD+2180),width:(LAY.CW-LAY.BW)*k,height:2080*k,rx:3,fill:'#C8EEDB',stroke:'#1A9363','stroke-width':2},s);
     el('text',{x:X(x+LAY.BW/2),y:Y(LAY.PAD+LAY.H/2),'text-anchor':'middle',class:'lbl'},s,'AELIO #'+(i+1));
     zone(s,X(x+LAY.CW),Y(LAY.PAD+LAY.H),LAY.G*k,(LAY.H-1330)*k,'inv'); zone(s,X(x+LAY.CW),Y(LAY.PAD+1330),700*k,1330*k,'box');
   });
   zone(s,X(0),Y(LAY.PAD+LAY.H),LAY.L*k,LAY.H*k,'left');
-  el('rect',{x:X(LAY.xp),y:Y(LAY.PH),width:LAY.PW*k,height:LAY.PH*k,rx:3,fill:'#fff',stroke:'#104674','stroke-width':3},s);
-  el('text',{x:X(LAY.xp+LAY.PW/2),y:Y(LAY.PH/2),'text-anchor':'middle',class:'lbl','font-size':20},s,'Panel AC');
+  el('rect',{x:X(LAY.xp),y:Y(LAY.PH),width:LAY.PW*k,height:LAY.PH*k,rx:4,fill:'#E8F1F8',stroke:'#104674','stroke-width':3},s);
+  el('text',{x:X(LAY.xp+LAY.PW/2),y:Y(LAY.PH/2)-4,'text-anchor':'middle',class:'lbl','font-size':20},s,'Panel AC');
+  el('text',{x:X(LAY.xp+LAY.PW/2),y:Y(LAY.PH/2)+20,'text-anchor':'middle',class:'sub','font-size':16},s,'combiner');
+  // tiang & EMS (sama dengan tampak atas dan 3D)
+  el('rect',{x:X(LAY.xp+LAY.PW+150),y:Y(1800),width:100*k,height:1800*k,fill:'#94A3B8'},s);
+  el('rect',{x:X(LAY.xp+LAY.PW+60),y:Y(1750),width:283*k,height:450*k,rx:3,fill:'#EEF2FF',stroke:'#4F63AC','stroke-width':2},s);
+  el('text',{x:X(LAY.xp+LAY.PW+200),y:Y(1850),'text-anchor':'middle',class:'sub','font-size':15,'font-weight':700},s,'EMS');
   el('line',{x1:ox-40,y1:Y(Ht),x2:X(LAY.W)+40,y2:Y(Ht),stroke:'#6F879C','stroke-width':2,'stroke-dasharray':'12 8'},s);
   el('text',{x:X(LAY.W)+40,y:Y(Ht)-12,'text-anchor':'end',class:'sub','font-size':18},s,'Atap shelter, minimal 4.050 mm dari lantai');
   let a=0; [[LAY.PAD,'300'],[LAY.H,'2.250'],[LAY.TOP,'1.500']].forEach(([h,t])=>{ el('line',{x1:ox-30,y1:Y(a),x2:ox-30,y2:Y(a+h),stroke:'#6F879C','stroke-width':1.5},s); [a,a+h].forEach(v=>el('line',{x1:ox-38,y1:Y(v),x2:ox-22,y2:Y(v),stroke:'#6F879C','stroke-width':1.5},s)); el('text',{x:ox-40,y:Y(a+h/2)+6,'text-anchor':'end',class:'sub','font-size':17},s,t); a+=h; });
@@ -1001,7 +1006,6 @@ document.querySelectorAll('#lay-tab tr').forEach(t=>{ t.style.cursor='pointer'; 
 const layView=seg('seg-lay',v=>{ const v3=document.getElementById('lay-3d'), svg=document.getElementById('lay-svg');
   v3.style.display=v==='3d'?'block':'none'; svg.style.display=v==='3d'?'none':'block';
   if(v==='top') drawLayTop(); if(v==='front') drawLayFront(); if(v==='3d') window.dispatchEvent(new Event('stagefit')); });
-drawLayTop();
 
 /* ---------- slide 9: perangkat ---------- */
 const dev={
@@ -1041,25 +1045,54 @@ const getModel = k => cache[k] || (cache[k] = new Promise((res,rej)=>loader.pars
 async function buildLayout(){
   const L=window.LAY, mm=v=>v/1000, g=new THREE.Group();
   const ael=await getModel('aelio'), pan=await getModel('panel'), ems=await getModel('ems');
+  const place=(obj,minX,minY,maxZ)=>{ const b=new THREE.Box3().setFromObject(obj); obj.position.set(minX-b.min.x,minY-b.min.y,maxZ-b.max.z); g.add(obj); return obj; };
   const flat=(x0,x1,z0,z1,color,op)=>{ const m=new THREE.Mesh(new THREE.PlaneGeometry(mm(x1-x0),mm(z1-z0)),new THREE.MeshBasicMaterial({color,transparent:true,opacity:op,depthWrite:false}));
     m.rotation.x=-Math.PI/2; m.position.set(mm((x0+x1)/2),0.004,mm((z0+z1)/2)); g.add(m); return m; };
-  const floor=flat(-600,L.W+600,-(L.CD+L.B+600),L.F+600,0xE7F0F7,1); floor.position.y=0;
-  // ruang bebas (z positif = depan)
-  flat(0,L.W,0,L.F,0xF59A1B,.22);
-  flat(0,L.L,-L.CD,0,0xF59A1B,.22);
-  [L.x1,L.x2].forEach(x=>flat(x+L.CW,x+L.CW+L.G,-L.CD,0,0xF59A1B,.22));
-  flat(0,L.W,-(L.CD+L.B),-L.CD,0x6F879C,.18);
-  const conc=new THREE.MeshStandardMaterial({color:0xC9D6E2,roughness:.9});
-  const topMat=new THREE.MeshBasicMaterial({color:0xF59A1B,transparent:true,opacity:.08,depthWrite:false});
+  // lantai kerja bersih + garis batas footprint total (649 x 305 cm)
+  const floor=flat(-550,L.W+550,-(L.CD+L.B+550),L.F+550,0xEEF4FA,1); floor.position.y=0;
+  const fpGeo=new THREE.EdgesGeometry(new THREE.PlaneGeometry(mm(L.W),mm(L.CD+L.B+L.F)));
+  const fpLine=new THREE.LineSegments(fpGeo,new THREE.LineBasicMaterial({color:0x94A3B8}));
+  fpLine.rotation.x=-Math.PI/2; fpLine.position.set(mm(L.W/2),0.008,mm((L.F-L.CD-L.B)/2)); g.add(fpLine);
+  // pondasi beton + perangkat (muka depan semua perangkat sejajar di z = 0)
+  const conc=new THREE.MeshStandardMaterial({color:0xCBD5E1,roughness:.88});
   [L.x1,L.x2].forEach(x=>{
-    const pad=new THREE.Mesh(new THREE.BoxGeometry(mm(L.CW+200),mm(L.PAD),mm(L.CD+200)),conc); pad.position.set(mm(x+L.CW/2),mm(L.PAD/2),-mm(L.CD/2)); g.add(pad);
-    const c=ael.clone(); c.position.set(mm(x),mm(L.PAD),0); g.add(c);
-    const tb=new THREE.Mesh(new THREE.BoxGeometry(mm(L.CW),mm(L.TOP),mm(L.CD)),topMat); tb.position.set(mm(x+L.CW/2),mm(L.PAD+L.H+L.TOP/2),-mm(L.CD/2)); g.add(tb);
-    const e=new THREE.LineSegments(new THREE.EdgesGeometry(tb.geometry),new THREE.LineBasicMaterial({color:0xF59A1B,transparent:true,opacity:.5})); e.position.copy(tb.position); g.add(e);
+    const pad=new THREE.Mesh(new THREE.BoxGeometry(mm(L.CW+200),mm(L.PAD),mm(L.CD+200)),conc);
+    pad.position.set(mm(x+L.CW/2),mm(L.PAD/2),-mm(L.CD/2)); g.add(pad);
+    place(ael.clone(),mm(x),mm(L.PAD),0);
   });
-  const p=pan.clone(); p.position.set(mm(L.xp),0,0); g.add(p);
-  const pole=new THREE.Mesh(new THREE.BoxGeometry(0.1,1.8,0.1),new THREE.MeshStandardMaterial({color:0x6F879C,roughness:.6})); pole.position.set(mm(L.xp+L.PW+200),0.9,-0.24); g.add(pole);
-  const e=ems.clone(); e.position.set(mm(L.xp+L.PW+200),1.3,-0.02); g.add(e);
+  place(pan.clone(),mm(L.xp),0,0);
+  const pole=new THREE.Mesh(new THREE.BoxGeometry(0.1,1.8,0.1),new THREE.MeshStandardMaterial({color:0x6F879C,roughness:.6})); pole.position.set(mm(L.xp+L.PW+200),0.9,-0.22); g.add(pole);
+  place(ems.clone(),mm(L.xp+L.PW+60),1.3,0);
+  // helper garis ukuran + label pill (satuan cm)
+  const makeTag=(txt,bg='#104674')=>{
+    const cv=document.createElement('canvas'); cv.width=340; cv.height=104; const ctx=cv.getContext('2d');
+    ctx.font='700 48px -apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif';
+    const tw=ctx.measureText(txt).width, pw=Math.min(328,Math.max(164,tw+52)), ph=76, px=(340-pw)/2, py=(104-ph)/2;
+    ctx.fillStyle=bg; ctx.beginPath(); ctx.roundRect(px,py,pw,ph,ph/2); ctx.fill();
+    ctx.strokeStyle='#FFFFFF'; ctx.lineWidth=5; ctx.stroke();
+    ctx.fillStyle='#FFFFFF'; ctx.textAlign='center'; ctx.textBaseline='middle'; ctx.fillText(txt,170,54);
+    const tex=new THREE.CanvasTexture(cv); tex.colorSpace=THREE.SRGBColorSpace;
+    const sp=new THREE.Sprite(new THREE.SpriteMaterial({map:tex,transparent:true,depthTest:false}));
+    sp.scale.set(1.24,0.38,1); sp.renderOrder=20; return sp;
+  };
+  const dim3d=(p1,p2,txt,tickVec,col=0xC25700,bg='#C25700',off=[0,0.06,0])=>{
+    const a=new THREE.Vector3(...p1), b=new THREE.Vector3(...p2), tk=new THREE.Vector3(...tickVec);
+    const pts=[a,b, a.clone().sub(tk),a.clone().add(tk), b.clone().sub(tk),b.clone().add(tk)];
+    const ln=new THREE.LineSegments(new THREE.BufferGeometry().setFromPoints(pts),new THREE.LineBasicMaterial({color:col}));
+    ln.renderOrder=10; g.add(ln);
+    const sp=makeTag(txt,bg); sp.position.copy(a).add(b).multiplyScalar(0.5).add(new THREE.Vector3(...off)); g.add(sp);
+  };
+  const y0=0.025;
+  // jarak bebas minimum (oranye tua)
+  dim3d([mm(L.x1+L.CW/2),y0,0],[mm(L.x1+L.CW/2),y0,mm(L.F)],'≥ 120 cm',[0.09,0,0],0xC25700,'#C25700',[0,0.10,0]);
+  dim3d([0,y0,-mm(L.CD/2)],[mm(L.L),y0,-mm(L.CD/2)],'≥ 40 cm',[0,0,0.09],0xC25700,'#C25700',[-0.18,0.16,0]);
+  dim3d([mm(L.x1+L.CW),y0,-mm(L.CD/2)],[mm(L.x2),y0,-mm(L.CD/2)],'≥ 100 cm',[0,0,0.09],0xC25700,'#C25700',[0,0.14,0]);
+  dim3d([mm(L.x2+L.CW),y0,-mm(L.CD/2)],[mm(L.xp),y0,-mm(L.CD/2)],'≥ 100 cm',[0,0,0.09],0xC25700,'#C25700',[0,0.14,0]);
+  dim3d([mm(L.x1+L.BW/2),mm(L.PAD+L.H),-mm(L.CD/2)],[mm(L.x1+L.BW/2),mm(L.PAD+L.H+L.TOP),-mm(L.CD/2)],'≥ 150 cm',[0.1,0,0],0xC25700,'#C25700',[0.66,0,0]);
+  dim3d([mm(L.x1-120),0,mm(120)],[mm(L.x1-120),mm(L.PAD),mm(120)],'30 cm',[0.07,0,0],0x475569,'#475569',[-0.45,0.06,0.12]);
+  // ukuran total area (biru tua)
+  dim3d([0,y0,mm(L.F+260)],[mm(L.W),y0,mm(L.F+260)],'649 cm',[0,0,0.1],0x104674,'#104674',[0,0.10,0.18]);
+  dim3d([mm(L.W+260),y0,-mm(L.CD+L.B)],[mm(L.W+260),y0,mm(L.F)],'305 cm',[0.1,0,0],0x104674,'#104674',[0.38,0.10,0]);
   return g;
 }
 class Viewer{
